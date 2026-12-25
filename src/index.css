@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-script: "Dancing Script", cursive;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #FDF1E8;
+  --color-cream-soft: #FFF7F1;
+  --color-peach: #F8E0CF;
+  --color-peach-deep: #F2D2BB;
+  --color-blush: #EBD1BE;
+  --color-caramel: #C08256;
+  --color-caramel-soft: #E8C0A2;
+  --color-cocoa: #6C4736;
+  --color-espresso: #3B1E11;
+  --color-espresso-dark: #2B140A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-espresso);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Signature arch frame for Specials cards (faithful to template) */
+.arch-card-img {
+  border-radius: 120px 120px 16px 16px;
+}
+
+/* Signature arched bakery interior frame */
+.arch-story-img {
+  border-radius: 180px 180px 22px 22px;
+}
+
+/* Soft studio image blend onto peach cards */
+.bakery-card-shadow {
+  box-shadow: 0 10px 30px -12px rgba(68, 34, 18, 0.12);
+}
+
+.bakery-soft-shadow {
+  box-shadow: 0 18px 45px -18px rgba(68, 34, 18, 0.16);
+}
+
+/* Hide scrollbars nicely for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle float animation for sparkle accents */
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+  50% { transform: scale(1.18) rotate(8deg); opacity: 1; }
+}
+.animate-twinkle {
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+/* Slide-in animations */
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.animate-slide-in {
+  animation: slideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeInUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-modal-in {
+  animation: modalIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
